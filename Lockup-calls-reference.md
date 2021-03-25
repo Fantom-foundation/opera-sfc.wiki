@@ -1,0 +1,42 @@
+# Stake lockup calls
+
+### Lock up stake
+
+Reward for a non-locked stake is 30% (base rate) of the full reward for a locked stake.
+
+Note that validator's stake must be locked up before validator's delegations can lock their stake.
+The specified lockup period of a delegation must not exceed the validator's current lockup period.
+
+Delegation can be locked partially according to the specified amount.
+
+`lockupDuration` is lockup duration in seconds. Must be >= 14 days, <= 365 days
+
+`lockupDuration` proportionally increases `lockup rate` for rewards. For 14 days, total rewards rate is `30%+2.684931%`. For 365 days, total rewards rate is `30%+70%`
+
+```js
+sfcc.lockStake(validatorID, lockupDuration, web3.toWei("amount", "ftm"), {from: "0xAddress"})
+```
+
+#### Checks
+- Amount is smaller or equal to `unlocked stake`
+- Previous lockup period (if any) must end before the new period starts.
+- `lockupDuration` >= 14 days
+- `lockupDuration` <= 365 days
+- Validator's lockup period must end after delegation's lockup period will expire
+- Validator is active
+
+### Unlock stake prematurely
+
+Unlock the stake before lockup duration has elapsed.
+
+The following penalty will be withheld from the unlocked amount:
+- `(base rate = 30%)/2 + lockup rate` of rewards received for epochs during the lockup period
+
+```js
+sfcc.unlockStake(validatorID, web3.toWei("amount", "ftm"), {from: "0xAddress"})
+```
+
+#### Checks
+- Amount is greater than zero
+- Amount is smaller or equal to `locked stake`
+- Delegation is locked up (fully or partially)
