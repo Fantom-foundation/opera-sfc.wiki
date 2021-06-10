@@ -25,6 +25,31 @@ sfcc.lockStake(validatorID, lockupDuration, web3.toWei("amount", "ftm"), {from: 
 - Validator's lockup period must end after delegation's lockup period will expire
 - Validator is active
 
+### Re-lock stake
+
+Extend lockup period or increase lockup up stake.
+
+If user is already lockup up, the call will create a new lockup entry with parameters:
+lockedStake=`prevLockedStake+amount` and lockup duration=`newLockupDuration`.
+
+Example:
+1. Alice had locked up 10 FTM for 3 months a month ago, and she has to wait 2 months until lockup expiration
+2. She called relockStake(validatorID, 4 months, 5 FTM)
+3. As a result, now she has 15 FTM as locked up, and she
+has to wait 4 months until lockup expiration  (2 months longer, despite new lockup duration being only 1 month longer)
+
+```js
+sfcc.relockStake(validatorID, newLockupDuration, web3.toWei("amount", "ftm"), {from: "0xAddress"})
+```
+
+#### Checks
+- Amount is smaller or equal to `unlocked stake`
+- `lockupDuration` is not smaller than previous lockup period (if lockup up)
+- `lockupDuration` >= 14 days
+- `lockupDuration` <= 365 days
+- Validator's lockup period must end after delegation's lockup period will expire
+- Validator is active
+
 ### Unlock stake prematurely
 
 Unlock the stake before lockup duration has elapsed.
