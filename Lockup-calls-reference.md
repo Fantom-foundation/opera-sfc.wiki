@@ -11,7 +11,8 @@ Delegation can be locked partially according to the specified amount.
 
 `lockupDuration` is lockup duration in seconds. Must be >= 14 days, <= 365 days
 
-`lockupDuration` proportionally increases `lockup rate` for rewards. For 14 days, total rewards rate is `30%+2.684931%`. For 365 days, total rewards rate is `30%+70%`
+`lockupDuration` proportionally increases `lockup rate` for rewards. For 14 days, rewards are `30%+2.684931%` of
+the total reward rate. For 365 days, rewards are `30%+70%` of the total reward rate.
 
 ```js
 sfcc.lockStake(validatorID, lockupDuration, web3.toWei("amount", "ftm"), {from: "0xAddress"})
