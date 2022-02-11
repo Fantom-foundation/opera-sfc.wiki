@@ -45,10 +45,11 @@ sfcc.relockStake(validatorID, newLockupDuration, web3.toWei("amount", "ftm"), {f
 
 #### Checks
 - Amount is smaller or equal to `unlocked stake`
-- `lockupDuration` is not smaller than previous lockup period (if lockup up)
+- `lockupDuration` >= `previous lockupDuration` (if locked up). Note
+that `previous lockupDuration` is not `locked time remaining` but `lockup duration` of existing lockup.
 - `lockupDuration` >= 14 days
 - `lockupDuration` <= 365 days
-- Validator's lockup period must end after delegation's lockup period will expire
+- Validator's lockup period must end not earlier than delegation's lockup period will expire
 - Validator is active
 
 ### Unlock stake prematurely
