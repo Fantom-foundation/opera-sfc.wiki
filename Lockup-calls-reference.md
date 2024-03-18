@@ -5,7 +5,7 @@
 Reward for a non-locked stake is 30% (base rate) of the full reward for a locked stake.
 
 Note that validator's stake must be locked up before validator's delegations can lock their stake.
-The specified lockup period of a delegation must not exceed the validator's current lockup period.
+The specified lockup period of a delegation must not exceed `validator's current lockup period plus 30 days`.
 
 Delegation can be locked partially according to the specified amount.
 
@@ -28,10 +28,12 @@ sfcc.lockStake(validatorID, lockupDuration, web3.toWei("amount", "ftm"), {from: 
 
 ### Re-lock stake
 
-Extend lockup period or increase lockup up stake.
+Extend lockup period or increase lockup stake amount.
 
 If user is already lockup up, the call will create a new lockup entry with parameters:
 lockedStake=`prevLockedStake+amount` and lockup duration=`newLockupDuration`.
+
+The call adds an entry about the previous lockup period for accurate unlocking penalty calculation. For this reason, the number of non-expired lockup periods is limited (see `Checks` below).
 
 Example:
 1. Alice had locked up 10 FTM for 3 months a month ago, and she has to wait 2 months until lockup expiration
@@ -51,13 +53,15 @@ that `previous lockupDuration` is not `locked time remaining` but `lockup durati
 - `lockupDuration` <= 365 days
 - Validator's lockup period must end not earlier than delegation's lockup period will expire
 - Validator is active
+- Number of ongoing relocks cannot exceed 30
+- Either number of ongoing relocks doesn't exceed 3, or lockup amount is increased by 1%, or passed 14 days since previous relocking
 
 ### Unlock stake prematurely
 
 Unlock the stake before lockup duration has elapsed.
 
 The following penalty will be withheld from the unlocked amount:
-- `(base rate = 30%)/2 + lockup rate` of rewards received for epochs during the lockup period
+- `(base rate = 30%)/2 + lockup rate` of rewards received for epochs during the lockup period, excluding previous expired periods if position has been relocked
 
 ```js
 sfcc.unlockStake(validatorID, web3.toWei("amount", "ftm"), {from: "0xAddress"})
