@@ -33,7 +33,7 @@ Extend lockup period or increase lockup stake amount.
 If user is already lockup up, the call will create a new lockup entry with parameters:
 lockedStake=`prevLockedStake+amount` and lockup duration=`newLockupDuration`.
 
-The call adds an entry about the previous lockup period for accurate unlocking penalty calculation. For this reason, the number of non-expired lockup periods is limited (see `Checks` below).
+The call adds an entry about the previous lockup period for accurate unlocking penalty calculation. For this reason, the number of non-expired lockup periods is limited (see `Checks` below or https://github.com/Fantom-foundation/opera-sfc/pull/67).
 
 Example:
 1. Alice had locked up 10 FTM for 3 months a month ago, and she has to wait 2 months until lockup expiration
